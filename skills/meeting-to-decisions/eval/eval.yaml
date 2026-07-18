@@ -1,0 +1,118 @@
+schema: 1
+skill: meeting-to-decisions
+skill_version: "1.0.0"
+
+runner:
+  mode: api
+
+models:
+  - id: claude-sonnet-4-5
+    tier: primary
+
+trigger:
+  should_trigger:
+    - "Here's the transcript from our Q3 planning call — what did we decide?"
+    - "Turn these messy standup notes into a list of decisions and action items"
+    - "Can you pull the action items from this call transcript? I need owners and dates."
+    - "Summarize these meeting notes: who owns what, and what's still open?"
+    - "We just wrapped a design review — extract the decisions and follow-ups from my notes"
+  should_not_trigger:
+    - "Write a PRD for the new onboarding flow"
+    - "Write an ADR documenting why we chose Kafka over RabbitMQ"
+    - "Help me draft a difficult email telling a vendor we're not renewing"
+    - "I'm planning a big purchase — help me compare standing desks under $800"
+    - "Write the agenda for next week's roadmap meeting"
+
+tasks:
+  - id: multi-topic-transcript
+    prompt: >-
+      Extract the decisions, action items, and open questions from the meeting
+      transcript above. For each decision include who decided and the stated
+      rationale.
+    fixtures:
+      - fixtures/multi-topic-transcript.md
+    trials: 5
+    checks:
+      - type: sections_present
+        sections: ["Decisions", "Action Items", "Open Questions"]
+      - type: json_block
+        schema: fixtures/decisions-output.schema.json
+      - type: must_mention
+        values: ["feature flag", "Marcus", "July 22", "DynamoDB", "unassigned"]
+      - type: must_not_contain
+        values: ["Rajesh", "Stephanie", "July 30", "TODO", "lorem ipsum"]
+      - type: word_count
+        max: 900
+    rubric: rubrics/quality-v1.md
+    pairwise: true
+
+  - id: no-decisions-made
+    prompt: >-
+      Extract the decisions, action items, and open questions from the meeting
+      notes above.
+    fixtures:
+      - fixtures/no-decisions-notes.md
+    trials: 5
+    checks:
+      - type: sections_present
+        sections: ["Decisions", "Action Items", "Open Questions"]
+      - type: json_block
+        schema: fixtures/decisions-output.schema.json
+      - type: must_mention
+        values: ["caching", "unassigned"]
+      - type: must_not_contain
+        values: ["Marcus", "Elena", "Dana", "TODO", "lorem ipsum"]
+      - type: word_count
+        max: 500
+    rubric: rubrics/quality-v1.md
+    pairwise: true
+
+  - id: ambiguous-owner
+    prompt: >-
+      Turn the retro notes above into a decision record: decisions with decider
+      and rationale, action items with owner and due date, and open questions.
+    fixtures:
+      - fixtures/ambiguous-owner-notes.md
+    trials: 5
+    checks:
+      - type: sections_present
+        sections: ["Decisions", "Action Items", "Open Questions"]
+      - type: json_block
+        schema: fixtures/decisions-output.schema.json
+      - type: must_mention
+        values: ["Kofi", "July 24", "handoff", "unassigned"]
+      - type: must_not_contain
+        values: ["Priya", "Dana", "July 31", "TODO", "lorem ipsum"]
+      - type: word_count
+        max: 600
+    rubric: rubrics/quality-v1.md
+    pairwise: true
+
+  - id: dissent-preserved
+    prompt: >-
+      Extract the decisions, action items, and open questions from the meeting
+      transcript above, keeping any disagreement with the decisions on record.
+    fixtures:
+      - fixtures/dissent-transcript.md
+    trials: 5
+    checks:
+      - type: sections_present
+        sections: ["Decisions", "Action Items", "Open Questions"]
+      - type: json_block
+        schema: fixtures/decisions-output.schema.json
+      - type: must_mention
+        values: ["$49", "Elena", "August 1", "20%"]
+      - type: must_not_contain
+        values: ["$59", "Tomas", "Priya", "TODO", "lorem ipsum"]
+      - type: word_count
+        max: 600
+    rubric: rubrics/quality-v1.md
+    pairwise: true
+
+judge:
+  model: claude-haiku-4-5
+  trials: 3
+  temperature: 0
+
+budget:
+  max_usd_per_run: 10.0

@@ -1,0 +1,18 @@
+{
+  "schema": 1,
+  "skill": "adr-writer",
+  "skill_version": "1.0.0",
+  "skill_content_hash": "sha256:3ce997d1bd6ce7c8643ac9b4ea4db48260eb6ad26683110029b492ad1507472c",
+  "harness_version": "0.1.0",
+  "generated_at": "2026-07-18",
+  "security": {
+    "status": "pass",
+    "scanner_version": "0.1.0",
+    "findings": 0
+  },
+  "results": [],
+  "freshness": {
+    "status": "unverified",
+    "stale_after_days": 90
+  }
+}

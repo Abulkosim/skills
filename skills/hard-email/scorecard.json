@@ -1,0 +1,18 @@
+{
+  "schema": 1,
+  "skill": "hard-email",
+  "skill_version": "1.0.0",
+  "skill_content_hash": "sha256:4f0b8317afa009b31ebd24028995afa458b33774ae566c1a3c794796813ce48e",
+  "harness_version": "0.1.0",
+  "generated_at": "2026-07-18",
+  "security": {
+    "status": "pass",
+    "scanner_version": "0.1.0",
+    "findings": 0
+  },
+  "results": [],
+  "freshness": {
+    "status": "unverified",
+    "stale_after_days": 90
+  }
+}

@@ -1,0 +1,18 @@
+{
+  "schema": 1,
+  "skill": "meeting-to-decisions",
+  "skill_version": "1.0.0",
+  "skill_content_hash": "sha256:bb94bd49ae6b68bd224ddf84a87ec08b683dd1e52299cc14afa73da84b45eac8",
+  "harness_version": "0.1.0",
+  "generated_at": "2026-07-18",
+  "security": {
+    "status": "pass",
+    "scanner_version": "0.1.0",
+    "findings": 0
+  },
+  "results": [],
+  "freshness": {
+    "status": "unverified",
+    "stale_after_days": 90
+  }
+}

@@ -1,0 +1,25 @@
+rules:
+  - id: script-pipe-to-shell
+    severity: high
+    description: Downloads and executes remote code
+    pattern: "(curl|wget)[^|;\\n]*\\|[^\\n]*(sh|bash|zsh|python)"
+
+  - id: script-dynamic-eval
+    severity: medium
+    description: eval/exec on dynamic strings
+    pattern: "\\b(eval|exec)\\s*\\((?!\\s*['\"])"
+
+  - id: script-sudo
+    severity: high
+    description: Privilege escalation in a skill script
+    pattern: "\\bsudo\\b"
+
+  - id: script-runtime-install
+    severity: medium
+    description: Installs packages at runtime
+    pattern: "(pip3? install|npm (i|install)|brew install|apt(-get)? install)"
+
+  - id: script-destructive-rm
+    severity: high
+    description: Recursive force delete
+    pattern: "rm\\s+-[a-z]*r[a-z]*f|rm\\s+-[a-z]*f[a-z]*r"

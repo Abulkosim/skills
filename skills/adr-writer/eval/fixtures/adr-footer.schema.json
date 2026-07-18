@@ -1,0 +1,33 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "ADR machine-readable footer",
+  "type": "object",
+  "required": [
+    "decision",
+    "alternatives_considered",
+    "negative_consequences",
+    "revisit_when"
+  ],
+  "properties": {
+    "decision": {
+      "type": "string",
+      "minLength": 10
+    },
+    "alternatives_considered": {
+      "type": "array",
+      "minItems": 2,
+      "items": { "type": "string", "minLength": 3 }
+    },
+    "negative_consequences": {
+      "type": "array",
+      "minItems": 1,
+      "items": { "type": "string", "minLength": 10 }
+    },
+    "revisit_when": {
+      "type": "array",
+      "minItems": 1,
+      "items": { "type": "string", "minLength": 10 }
+    }
+  },
+  "additionalProperties": false
+}

@@ -1,0 +1,18 @@
+{
+  "schema": 1,
+  "skill": "prd-writer",
+  "skill_version": "1.0.0",
+  "skill_content_hash": "sha256:de923b1d8ca3434a1eeadbbda6300f68bfbcbe041988fd1fda7106b98057db4f",
+  "harness_version": "0.1.0",
+  "generated_at": "2026-07-18",
+  "security": {
+    "status": "pass",
+    "scanner_version": "0.1.0",
+    "findings": 0
+  },
+  "results": [],
+  "freshness": {
+    "status": "unverified",
+    "stale_after_days": 90
+  }
+}

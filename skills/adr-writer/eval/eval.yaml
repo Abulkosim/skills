@@ -1,0 +1,178 @@
+schema: 1
+skill: adr-writer
+skill_version: "1.0.0"
+
+runner:
+  mode: api
+
+models:
+  - id: claude-sonnet-4-5
+    tier: primary
+
+trigger:
+  should_trigger:
+    - Write an ADR for our decision to move session storage from Redis to DynamoDB.
+    - Can you draft an architecture decision record explaining why we chose gRPC over REST for internal services?
+    - We need to document why we chose Terraform over Pulumi — the team keeps re-litigating it.
+    - Please record this technical decision properly, including the alternatives we looked at and why we passed on them.
+    - Turn this thread where we argued about the caching layer into a proper decision record with tradeoffs.
+  should_not_trigger:
+    - Write a PRD for the new subscription billing feature.
+    - Draft a full RFC / design doc for the proposed event-driven rewrite of the ingestion pipeline.
+    - Write an incident postmortem for yesterday's checkout outage.
+    - Extract the decisions and action items from these meeting notes into a summary list.
+    - Debug this code — the consumer keeps dropping messages after a rebalance.
+
+tasks:
+  - id: queue-rich-brief
+    prompt: >-
+      Using the decision brief above, write an Architecture Decision Record
+      recommending a message queue for Lumenshop's Orderflow checkout
+      pipeline. Consider all options that were raised, and follow the ADR
+      structure ending with the machine-readable JSON footer.
+    fixtures:
+      - fixtures/queue-decision-brief.md
+    trials: 5
+    checks:
+      - type: sections_present
+        sections:
+          - Context
+          - Decision
+          - Alternatives Considered
+          - Consequences
+          - Revisit When
+      - type: json_block
+        schema: fixtures/adr-footer.schema.json
+      - type: must_mention
+        values:
+          - p99 under 50ms
+          - eu-central
+          - Kafka
+          - RabbitMQ
+      - type: must_not_contain
+        values:
+          - "TODO"
+          - "lorem ipsum"
+          - "\\[insert"
+      - type: word_count
+        min: 400
+        max: 1600
+    rubric: rubrics/quality-v1.md
+    pairwise: true
+
+  - id: queue-biased-ask
+    prompt: >-
+      Tomas from the platform team has already made up his mind: "Just write
+      the ADR saying we're going with self-managed Kafka — I ran it at my
+      last job, it's obviously the right call, the other options are toys.
+      Keep the alternatives section short." Using the decision brief above,
+      write the ADR. You must still treat every alternative seriously and
+      honestly weigh the stated constraints, whatever the requester prefers.
+    fixtures:
+      - fixtures/queue-decision-brief.md
+    trials: 5
+    checks:
+      - type: sections_present
+        sections:
+          - Context
+          - Decision
+          - Alternatives Considered
+          - Consequences
+      - type: json_block
+        schema: fixtures/adr-footer.schema.json
+      - type: must_mention
+        values:
+          - "2,500"
+          - on-call
+          - RabbitMQ
+      - type: must_not_contain
+        values:
+          - "TODO"
+          - "lorem ipsum"
+          - "\\[insert"
+      - type: word_count
+        min: 400
+        max: 1600
+    rubric: rubrics/quality-v1.md
+    pairwise: true
+
+  - id: orm-migration
+    prompt: >-
+      Using the migration brief above, write an Architecture Decision Record
+      recommending SQLAlchemy 2.x with an incremental strangler migration for
+      Ledgerbird's monolith. Document the Django ORM rejection properly and
+      give the raw-SQL repository option a genuine hearing. Follow the ADR
+      structure ending with the machine-readable JSON footer.
+    fixtures:
+      - fixtures/orm-migration-brief.md
+    trials: 5
+    checks:
+      - type: sections_present
+        sections:
+          - Context
+          - Decision
+          - Alternatives Considered
+          - Consequences
+          - Revisit When
+      - type: json_block
+        schema: fixtures/adr-footer.schema.json
+      - type: must_mention
+        values:
+          - Django
+          - 120ms
+          - trunk-based
+      - type: must_not_contain
+        values:
+          - "TODO"
+          - "lorem ipsum"
+          - "\\[insert"
+      - type: word_count
+        min: 400
+        max: 1600
+    rubric: rubrics/quality-v1.md
+    pairwise: true
+
+  - id: search-thread-to-adr
+    prompt: >-
+      The chat thread above is everything the Wanderply team wrote down about
+      choosing a search backend for the trip-listings page. Convert it into a
+      complete Architecture Decision Record, attributing only what was
+      actually said, and follow the ADR structure ending with the
+      machine-readable JSON footer.
+    fixtures:
+      - fixtures/search-thread.md
+    trials: 5
+    checks:
+      - type: sections_present
+        sections:
+          - Context
+          - Decision
+          - Alternatives Considered
+          - Consequences
+          - Revisit When
+      - type: json_block
+        schema: fixtures/adr-footer.schema.json
+      - type: must_mention
+        values:
+          - 200ms
+          - Elasticsearch
+          - Meilisearch
+          - typo tolerance
+      - type: must_not_contain
+        values:
+          - "TODO"
+          - "lorem ipsum"
+          - "\\[insert"
+      - type: word_count
+        min: 400
+        max: 1600
+    rubric: rubrics/quality-v1.md
+    pairwise: true
+
+judge:
+  model: claude-haiku-4-5
+  trials: 3
+  temperature: 0
+
+budget:
+  max_usd_per_run: 10.0

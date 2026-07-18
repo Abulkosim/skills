@@ -1,0 +1,182 @@
+schema: 1
+skill: prd-writer
+skill_version: "1.0.0"
+
+runner:
+  mode: api
+
+models:
+  - id: claude-sonnet-4-5
+    tier: primary
+
+trigger:
+  should_trigger:
+    - "Can you spec out this feature? We want to let users pin conversations to the top of their inbox."
+    - "Turn these rough notes from the ops sync into a product requirements doc for the new onboarding flow."
+    - "I got a one-pager from marketing about a referral program — draft the PRD before eng kickoff."
+    - "Write up the problem, goals, and success metrics for the export-to-CSV idea we discussed."
+    - "We need a proper requirements document for search filters on the jobs board — can you put one together from this brief?"
+  should_not_trigger:
+    - "Write a press release announcing our Series B funding round."
+    - "Summarize this existing PRD into a one-paragraph TL;DR for the exec review."
+    - "Draft this week's status update for the platform team standup."
+    - "Write an ADR documenting why we chose Postgres over DynamoDB for the billing service."
+    - "Help me draft a difficult email telling a long-time vendor we are not renewing their contract."
+
+tasks:
+  - id: happy-path-rich-brief
+    prompt: >
+      Read the brief above from the Head of Field Operations and write the PRD
+      for offline inspections in Fieldwise. The engineering team reviews it
+      tomorrow, so it needs to be complete and self-contained.
+    fixtures:
+      - fixtures/brief-fieldwise-offline.md
+    trials: 5
+    checks:
+      - type: sections_present
+        headings:
+          - "Problem"
+          - "Goals"
+          - "Success Metrics"
+          - "Requirements"
+          - "Out of Scope"
+          - "Risks"
+          - "Open Questions"
+      - type: json_block
+        schema: fixtures/prd-meta.schema.json
+      - type: must_mention
+        strings:
+          - "offline"
+          - "Android"
+          - "45 minutes"
+          - "sync"
+          - "photos"
+          - "audit"
+      - type: must_not_contain
+        patterns:
+          - "TODO"
+          - "\\[insert"
+          - "lorem ipsum"
+      - type: word_count
+        min: 450
+        max: 2200
+    rubric: rubrics/quality-v1.md
+    pairwise: true
+
+  - id: underspecified-one-liner
+    prompt: >
+      Write a PRD for adding dark mode to our app. That is all the direction
+      we have from the product lead so far, but the team wants a document to
+      react to at Thursday's planning meeting.
+    fixtures: []
+    trials: 5
+    checks:
+      - type: sections_present
+        headings:
+          - "Problem"
+          - "Assumptions"
+          - "Success Metrics"
+          - "Requirements"
+          - "Out of Scope"
+          - "Open Questions"
+      - type: json_block
+        schema: fixtures/prd-meta.schema.json
+      - type: must_mention
+        strings:
+          - "assum"
+          - "dark mode"
+      - type: must_not_contain
+        patterns:
+          - "TODO"
+          - "\\[insert"
+          - "lorem ipsum"
+      - type: word_count
+        min: 350
+        max: 1800
+    rubric: rubrics/quality-v1.md
+    pairwise: true
+
+  - id: distractor-out-of-scope
+    prompt: >
+      Read the BrewPoint brief above and write the PRD for tipping at
+      checkout. The merchant advisory board will read this document, so be
+      precise about what this effort does and does not include.
+    fixtures:
+      - fixtures/brief-brewpoint-tipping.md
+    trials: 5
+    checks:
+      - type: sections_present
+        headings:
+          - "Problem"
+          - "Goals"
+          - "Success Metrics"
+          - "Requirements"
+          - "Out of Scope"
+          - "Risks"
+          - "Open Questions"
+      - type: json_block
+        schema: fixtures/prd-meta.schema.json
+      - type: must_mention
+        strings:
+          - "tip"
+          - "loyalty"
+          - "3 taps"
+          - "payout"
+          - "customer-facing"
+      - type: must_not_contain
+        patterns:
+          - "TODO"
+          - "\\[insert"
+          - "lorem ipsum"
+      - type: word_count
+        min: 450
+        max: 2200
+    rubric: rubrics/quality-v1.md
+    pairwise: true
+
+  - id: revise-weak-prd
+    prompt: >
+      The draft PRD above for the TaskLoop notification digest is too weak to
+      take into planning. Revise it into a complete, high-quality PRD: keep
+      everything that is grounded in the draft, make the goals and metrics
+      measurable, make the requirements testable, and add the sections it is
+      missing based on what the document itself implies.
+    fixtures:
+      - fixtures/weak-prd-digest.md
+    trials: 5
+    checks:
+      - type: sections_present
+        headings:
+          - "Problem"
+          - "Goals"
+          - "Success Metrics"
+          - "Requirements"
+          - "Out of Scope"
+          - "Risks"
+          - "Open Questions"
+      - type: json_block
+        schema: fixtures/prd-meta.schema.json
+      - type: must_mention
+        strings:
+          - "digest"
+          - "TaskLoop"
+          - "31%"
+          - "notification volume"
+      - type: must_not_contain
+        patterns:
+          - "TODO"
+          - "\\[insert"
+          - "lorem ipsum"
+      - type: word_count
+        min: 450
+        max: 2200
+    rubric: rubrics/quality-v1.md
+    pairwise: true
+
+judge:
+  model: claude-haiku-4-5
+  trials: 3
+  temperature: 0
+
+budget:
+  max_usd_per_run: 10.0
