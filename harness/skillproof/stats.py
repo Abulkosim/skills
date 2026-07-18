@@ -1,4 +1,4 @@
-"""Small statistics helpers — no scipy dependency."""
+"""Small statistics helpers - no scipy dependency."""
 from __future__ import annotations
 
 import math

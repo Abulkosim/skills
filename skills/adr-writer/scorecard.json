@@ -2,7 +2,7 @@
   "schema": 1,
   "skill": "adr-writer",
   "skill_version": "1.0.0",
-  "skill_content_hash": "sha256:3ce997d1bd6ce7c8643ac9b4ea4db48260eb6ad26683110029b492ad1507472c",
+  "skill_content_hash": "sha256:d011198ab30858ee6b6602a9116ebb6c88d570921cdc787fa9ea1a8655833add",
   "harness_version": "0.1.0",
   "generated_at": "2026-07-18",
   "security": {

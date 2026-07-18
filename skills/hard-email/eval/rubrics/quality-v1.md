@@ -1,4 +1,4 @@
-# Quality rubric v1 — hard-email
+# Quality rubric v1 - hard-email
 
 ```yaml
 criteria:

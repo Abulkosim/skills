@@ -15,7 +15,7 @@ To: Priya Nathan <priya@copperline.example>
 Date: Mon, Jul 13, 2026
 Subject: Dashboard status??
 
-Priya — where are we on the dashboard? Leadership demo is scheduled for
+Priya - where are we on the dashboard? Leadership demo is scheduled for
 July 27 and I've been telling them the 25th is solid. I need confirmation
 this week.
 
@@ -26,7 +26,7 @@ To: Marcus Webb <m.webb@fernhall-logistics.example>
 Date: Mon, Jul 13, 2026
 Subject: RE: Dashboard status??
 
-Marcus — core screens are done and looking good. Working through the carrier
+Marcus - core screens are done and looking good. Working through the carrier
 API integration now, will send a full status update shortly.
 
 Priya

@@ -10,7 +10,7 @@ decision matrix over the user's candidates, lists category-specific red flags
 and questions to ask the seller, gives a concrete verify-in-person checklist,
 and calls out decision traps like MSRP anchoring, feature-count bias, and
 extended-warranty pressure. It deliberately refuses to state current prices
-or model availability as fact — those are framed as "verify current pricing"
+or model availability as fact - those are framed as "verify current pricing"
 actions.
 
 Every response ends with a machine-readable JSON block containing the

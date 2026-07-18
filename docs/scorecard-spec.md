@@ -19,7 +19,7 @@ hand-edited, and validated against `schemas/scorecard.schema.json` in CI.
 
 | Field | Meaning |
 |---|---|
-| `model`, `mode` | Model id and run mode (`api` or `agent` — never conflated) |
+| `model`, `mode` | Model id and run mode (`api` or `agent` - never conflated) |
 | `smoke` | True for cheap PR sanity runs; excluded from badges |
 | `deterministic.skill/.baseline` | Layer-1 check pass rate per arm |
 | `rubric.skill/.baseline` | Mean judge rubric score per arm + judge model id |
@@ -29,8 +29,8 @@ hand-edited, and validated against `schemas/scorecard.schema.json` in CI.
 
 ## Badge semantics
 
-- **Green** — win rate significantly > 50%, security pass, fresh.
-- **Yellow** — stale, or delta not significant, or security warnings.
-- **Red** — security fail or failing checks.
-- **Orange "unverified changes"** — skill files changed after the last
+- **Green** - win rate significantly > 50%, security pass, fresh.
+- **Yellow** - stale, or delta not significant, or security warnings.
+- **Red** - security fail or failing checks.
+- **Orange "unverified changes"** - skill files changed after the last
   benchmark; numbers no longer describe the current content.

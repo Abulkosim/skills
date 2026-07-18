@@ -2,7 +2,7 @@
 
 Each check type takes the output text and its config dict from eval.yaml and
 returns a CheckResult. Checks assert structure and fixture-grounded facts, not
-subjective quality — that's the judge's job.
+subjective quality - that's the judge's job.
 """
 from __future__ import annotations
 

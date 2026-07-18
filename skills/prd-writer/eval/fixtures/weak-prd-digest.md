@@ -20,7 +20,7 @@ have complained. A daily digest email would be better.
 
 ## Notes
 
-Support says the top complaint category is "notification volume" — it was 31%
+Support says the top complaint category is "notification volume" - it was 31%
 of all tickets last month. The mobile team mentioned push notifications could
 also be batched but nobody has scoped that. Marketing wants the digest to
 include a promo slot eventually.

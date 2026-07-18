@@ -10,7 +10,7 @@ renovated your bathroom, finished June 20, 2026, paid in full: **$9,400**
 
 The work carries a written **one-year workmanship warranty**. Tom is also
 scheduled to quote your hallway renovation in September, and he did good work
-on your kitchen in 2024 — you want the relationship to survive.
+on your kitchen in 2024 - you want the relationship to survive.
 
 ## What you want
 

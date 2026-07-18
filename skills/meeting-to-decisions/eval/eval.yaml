@@ -11,16 +11,16 @@ models:
 
 trigger:
   should_trigger:
-    - "Here's the transcript from our Q3 planning call — what did we decide?"
+    - "Here's the transcript from our Q3 planning call - what did we decide?"
     - "Turn these messy standup notes into a list of decisions and action items"
     - "Can you pull the action items from this call transcript? I need owners and dates."
     - "Summarize these meeting notes: who owns what, and what's still open?"
-    - "We just wrapped a design review — extract the decisions and follow-ups from my notes"
+    - "We just wrapped a design review - extract the decisions and follow-ups from my notes"
   should_not_trigger:
     - "Write a PRD for the new onboarding flow"
     - "Write an ADR documenting why we chose Kafka over RabbitMQ"
     - "Help me draft a difficult email telling a vendor we're not renewing"
-    - "I'm planning a big purchase — help me compare standing desks under $800"
+    - "I'm planning a big purchase - help me compare standing desks under $800"
     - "Write the agenda for next week's roadmap meeting"
 
 tasks:

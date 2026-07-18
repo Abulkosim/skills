@@ -1,4 +1,4 @@
-# Notes — Perf brainstorm (quick huddle)
+# Notes - Perf brainstorm (quick huddle)
 
 Present: Priya, Omar
 
@@ -6,7 +6,7 @@ Present: Priya, Omar
 - Omar suspects the ranking service, Priya thinks it's the new filters.
 - Kicked around ideas: precomputing facets, a Redis layer, trimming the
   response payload.
-- We should look into caching for the facet counts at some point — nobody
+- We should look into caching for the facet counts at some point - nobody
   picked it up, no timeline discussed.
 - Priya leaning towards profiling before touching anything, Omar leaning
   towards just adding the cache. Went back and forth, ran out of time.

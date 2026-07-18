@@ -1,7 +1,7 @@
 """Render scorecard.json into skill READMEs and the root catalog table.
 
 Injects between <!-- scorecard:start --> and <!-- scorecard:end --> markers.
-Badges are shields.io static-badge URLs computed from the JSON — every number
+Badges are shields.io static-badge URLs computed from the JSON - every number
 is regenerable from committed files.
 """
 from __future__ import annotations

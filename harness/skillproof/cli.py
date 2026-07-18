@@ -87,7 +87,7 @@ def cmd_scan(args) -> int:
         icon = {"pass": "✓", "warn": "⚠", "fail": "✗"}[status]
         print(f"{icon} {sp.name}: {status} ({len(findings)} findings)")
         for f in findings:
-            print(f"    [{f.severity}] {f.file}:{f.line} {f.rule_id} — {f.detail}")
+            print(f"    [{f.severity}] {f.file}:{f.line} {f.rule_id} - {f.detail}")
         if status == "fail":
             exit_code = 1
         if args.json:
@@ -163,7 +163,7 @@ def cmd_verify(args) -> int:
         version = str(fm.get("metadata", {}).get("version", "0.0.0"))
         if card["skill_content_hash"] != current:
             print(f"✗ {sp.name}: skill content changed since scorecard was generated "
-                  f"— re-run `skillproof score {sp.name}` (and bump the version)")
+                  f"- re-run `skillproof score {sp.name}` (and bump the version)")
             failures += 1
         elif card["skill_version"] != version:
             print(f"✗ {sp.name}: scorecard version {card['skill_version']} != SKILL.md {version}")

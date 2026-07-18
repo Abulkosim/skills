@@ -1,8 +1,8 @@
-# Methodology — how "proof-carrying" actually works
+# Methodology - how "proof-carrying" actually works
 
 Every number on a badge in this repository is regenerable from files committed
-here. This document explains exactly what we measure, how, and — just as
-importantly — what the numbers do *not* claim.
+here. This document explains exactly what we measure, how, and - just as
+importantly - what the numbers do *not* claim.
 
 ## The claim
 
@@ -36,13 +36,13 @@ cannot be gamed by fluent-sounding prose.
 
 Same task list, two arms:
 
-- **baseline** — the model with a plain assistant system prompt
-- **skill** — identical, plus the SKILL.md content
+- **baseline** - the model with a plain assistant system prompt
+- **skill** - identical, plus the SKILL.md content
 
-N trials per task per arm (default 3–5; temperature 1 — variance is the point).
+N trials per task per arm (default 3–5; temperature 1 - variance is the point).
 We pair trial *i* against trial *i* per task and report the **win rate** with a
 **95% Wilson interval**. "Significant" means the interval excludes 50%. With
-small N, the interval is the honesty — we publish it, not just the point value.
+small N, the interval is the honesty - we publish it, not just the point value.
 
 v0 win method is `score-compare` (rubric score of skill trial vs baseline
 trial; deterministic pass counts as fallback). v1 upgrades to
@@ -52,16 +52,16 @@ every scorecard row.
 
 ### 4. Trigger accuracy (v1)
 
-`should_trigger` / `should_not_trigger` probes — including hard negatives drawn
-from *sibling skills* — run in a realistic multi-skill agent environment.
+`should_trigger` / `should_not_trigger` probes - including hard negatives drawn
+from *sibling skills* - run in a realistic multi-skill agent environment.
 Published as precision/recall. A skill that fires on the wrong tasks is a
 defect even if its output is good.
 
 ## Run modes
 
-- **`api`** — SKILL.md injected into the system prompt of a single API call.
+- **`api`** - SKILL.md injected into the system prompt of a single API call.
   Cheap; used for v0 benchmarks and PR smoke tests.
-- **`agent`** (v1) — headless agent CLI in a temp workspace with the skill
+- **`agent`** (v1) - headless agent CLI in a temp workspace with the skill
   installed. The honest end-to-end test, including whether the skill triggers.
 
 The mode is recorded in every result row and displayed on every badge table.
@@ -81,7 +81,7 @@ An `api` result never masquerades as an `agent` result.
 
 Results carry a `verified_at` date and go **stale after 90 days** or when the
 pinned model snapshot is deprecated. Stale results turn badges yellow but are
-never deleted — old proof stays visible with its date.
+never deleted - old proof stays visible with its date.
 
 ## Known limitations (read this)
 

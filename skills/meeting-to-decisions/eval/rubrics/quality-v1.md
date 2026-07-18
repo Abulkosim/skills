@@ -1,4 +1,4 @@
-# Quality rubric v1 — meeting-to-decisions
+# Quality rubric v1 - meeting-to-decisions
 
 Binary criteria for judging a decision record extracted from meeting notes.
 Judge each against the fixture notes as ground truth.
@@ -21,7 +21,7 @@ criteria:
   - id: dissent_preserved
     question: >-
       Where the notes record disagreement with a decision, is that dissent
-      (who and why) preserved in the output — or is there genuinely no
+      (who and why) preserved in the output - or is there genuinely no
       dissent in the notes?
   - id: actions_complete
     question: >-

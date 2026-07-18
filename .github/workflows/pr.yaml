@@ -24,7 +24,7 @@ jobs:
         run: pytest harness/tests -q
 
   # Smoke evals hit the Anthropic API and therefore never run automatically on
-  # fork PRs — a maintainer applies the `run-evals` label after reading the diff
+  # fork PRs - a maintainer applies the `run-evals` label after reading the diff
   # (a malicious eval.yaml could otherwise exfiltrate the key).
   smoke:
     name: Smoke evals (changed skills)

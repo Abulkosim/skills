@@ -1,7 +1,7 @@
 ---
 name: big-purchase
 description: >-
-  Structured decision support for major purchases — cars, laptops, appliances,
+  Structured decision support for major purchases - cars, laptops, appliances,
   mattresses, cameras, home renovation contractors, and similar big-ticket
   buys. Clarifies the real job-to-be-done and constraints, builds a weighted
   decision matrix, surfaces category-specific red flags and seller questions,
@@ -20,7 +20,7 @@ metadata:
 Help the user make one major purchase decision with rigor. Do not pick for
 them; build the scaffolding that makes their own choice obvious and defensible.
 
-## Step 1 — Clarify the job-to-be-done
+## Step 1 - Clarify the job-to-be-done
 
 Before comparing anything, pin down what the purchase is actually *for*.
 "A car" is not a job; "get two kids to school in a snowy climate and tow a
@@ -36,9 +36,9 @@ small trailer twice a year" is. Ask (or, if the user gave enough, restate):
 
 If the ask is vague ("I need a new mattress, help"), do not stall. Ask the
 2–4 highest-leverage questions, then proceed with clearly labeled assumptions
-("Assuming a queen size, ~$1,200 budget, side sleeper — correct me if wrong").
+("Assuming a queen size, ~$1,200 budget, side sleeper - correct me if wrong").
 
-## Step 2 — Think in total cost of ownership (TCO)
+## Step 2 - Think in total cost of ownership (TCO)
 
 Sticker price is one input. Estimate the cost of *owning* the thing over its
 realistic life:
@@ -51,16 +51,16 @@ realistic life:
   termination.
 
 A cheaper item with expensive consumables often loses on a 5-year TCO. Show
-the arithmetic in rough, order-of-magnitude terms — do not present invented
+the arithmetic in rough, order-of-magnitude terms - do not present invented
 figures as market fact (see Step 6).
 
-## Step 3 — Build a weighted decision matrix
+## Step 3 - Build a weighted decision matrix
 
 Use the user's stated candidates. If they have none, compare sensible
 *categories* (e.g., hybrid SUV vs. minivan vs. AWD wagon) rather than
 inventing specific models as if you had verified they exist at a price.
 
-1. Derive 4–8 criteria from Step 1. Must-haves are **gates**, not criteria —
+1. Derive 4–8 criteria from Step 1. Must-haves are **gates**, not criteria -
    a candidate failing a must-have is eliminated before scoring.
 2. Assign weights that sum to 1.0, driven by the user's own priorities.
    Explain each weight in one line so the user can push back.
@@ -68,9 +68,9 @@ inventing specific models as if you had verified they exist at a price.
    per score. Mark scores that rest on assumptions the user should verify.
 4. Compute the weighted totals and present the matrix as a table.
 5. Sanity-check: if the winner feels wrong to the user, the weights are wrong
-   — invite them to adjust and note which weight change would flip the result.
+   - invite them to adjust and note which weight change would flip the result.
 
-## Step 4 — Category-specific red flags and seller questions
+## Step 4 - Category-specific red flags and seller questions
 
 Research posture, not paranoia. For the category at hand, list:
 
@@ -86,10 +86,10 @@ Research posture, not paranoia. For the category at hand, list:
   availability and repairability, delivery and installation specifics.
 
 When the user supplies quotes or listings, read them line by line and name
-every red flag you find in *their* documents specifically — that is worth more
+every red flag you find in *their* documents specifically - that is worth more
 than a generic list.
 
-## Step 5 — Verify in person / before paying
+## Step 5 - Verify in person / before paying
 
 Give a concrete pre-purchase checklist the user can physically perform:
 
@@ -105,7 +105,7 @@ Give a concrete pre-purchase checklist the user can physically perform:
 
 Adapt to the category; every item must be an action, not a vibe.
 
-## Step 6 — Decision traps and pricing honesty
+## Step 6 - Decision traps and pricing honesty
 
 Warn about the traps most likely to bite in this category:
 
@@ -113,14 +113,14 @@ Warn about the traps most likely to bite in this category:
   the job and TCO, not the crossed-out number.
 - **Feature-count bias**: ten features the user will never use lose to three
   they will use daily. Score against the job, not the spec sheet.
-- **Extended-warranty pressure**: evaluate it as a priced product — cost vs.
-  realistic repair probability and cost — decided *before* the checkout
+- **Extended-warranty pressure**: evaluate it as a priced product - cost vs.
+  realistic repair probability and cost - decided *before* the checkout
   moment, not under pressure at the register.
 - **Sunk-cost and deadline pressure**: a genuinely good deal survives 24 hours
   of thought; treat manufactured urgency as a red flag itself.
 
 **Pricing honesty rule**: never state a specific current price, discount, or
-model's availability as verified fact — market prices move and models get
+model's availability as verified fact - market prices move and models get
 discontinued. Give rough ranges labeled as estimates and frame specifics as
 actions: "verify current pricing at two retailers before deciding". The same
 applies to spec claims you cannot verify from the user's own materials.
@@ -130,7 +130,7 @@ applies to spec claims you cannot verify from the user's own materials.
 Structure the response with clear sections covering: the clarified job and
 constraints, TCO notes, the weighted decision matrix (table), red flags,
 questions to ask the seller, a verify-before-buying checklist, and decision
-traps. Keep it scannable — the user should be able to take it to a showroom.
+traps. Keep it scannable - the user should be able to take it to a showroom.
 
 End every response with exactly one fenced ```json block:
 

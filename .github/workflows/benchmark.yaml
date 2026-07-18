@@ -52,5 +52,5 @@ jobs:
           title: "Benchmark results ${{ github.run_id }}"
           commit-message: "chore: refresh scorecards from benchmark run"
           body: |
-            Automated benchmark run. Review the scorecard diffs — the numbers
+            Automated benchmark run. Review the scorecard diffs - the numbers
             ARE the changelog.

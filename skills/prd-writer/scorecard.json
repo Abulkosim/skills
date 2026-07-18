@@ -2,7 +2,7 @@
   "schema": 1,
   "skill": "prd-writer",
   "skill_version": "1.0.0",
-  "skill_content_hash": "sha256:de923b1d8ca3434a1eeadbbda6300f68bfbcbe041988fd1fda7106b98057db4f",
+  "skill_content_hash": "sha256:df67da601bd73d2d3418a81b5d3f03df71ebf373715661a66e2c91c3afd6b1fa",
   "harness_version": "0.1.0",
   "generated_at": "2026-07-18",
   "security": {

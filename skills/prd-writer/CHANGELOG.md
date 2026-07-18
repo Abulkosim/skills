@@ -1,6 +1,6 @@
 # Changelog
 
-## 1.0.0 — 2026-07-18
+## 1.0.0 - 2026-07-18
 
 - Initial release: PRD structure, metric derivation rules, grounding
   (no-invention) rule, underspecification handling via Assumptions and Open

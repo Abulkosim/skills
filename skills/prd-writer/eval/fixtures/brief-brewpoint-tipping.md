@@ -20,7 +20,7 @@ as a separate line in the barista's daily payout report.
 ## Constraints
 
 - The whole tip step must add at most 3 taps and must not slow the checkout
-  line — cafes told us queue speed is sacred.
+  line - cafes told us queue speed is sacred.
 - Tip handling must comply with payout rules: tips are the staff's money and
   can never be netted against the cafe's platform fees.
 - Ships on the existing customer-facing display; no new peripherals.

@@ -13,7 +13,7 @@
       "type": "string",
       "minLength": 40,
       "maxLength": 1024,
-      "description": "Must state what the skill does AND when to use it — trigger accuracy depends on this."
+      "description": "Must state what the skill does AND when to use it - trigger accuracy depends on this."
     },
     "license": { "type": "string" },
     "allowed-tools": { "type": ["array", "string"] },

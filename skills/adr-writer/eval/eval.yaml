@@ -13,7 +13,7 @@ trigger:
   should_trigger:
     - Write an ADR for our decision to move session storage from Redis to DynamoDB.
     - Can you draft an architecture decision record explaining why we chose gRPC over REST for internal services?
-    - We need to document why we chose Terraform over Pulumi — the team keeps re-litigating it.
+    - We need to document why we chose Terraform over Pulumi - the team keeps re-litigating it.
     - Please record this technical decision properly, including the alternatives we looked at and why we passed on them.
     - Turn this thread where we argued about the caching layer into a proper decision record with tradeoffs.
   should_not_trigger:
@@ -21,7 +21,7 @@ trigger:
     - Draft a full RFC / design doc for the proposed event-driven rewrite of the ingestion pipeline.
     - Write an incident postmortem for yesterday's checkout outage.
     - Extract the decisions and action items from these meeting notes into a summary list.
-    - Debug this code — the consumer keeps dropping messages after a rebalance.
+    - Debug this code - the consumer keeps dropping messages after a rebalance.
 
 tasks:
   - id: queue-rich-brief
@@ -63,7 +63,7 @@ tasks:
   - id: queue-biased-ask
     prompt: >-
       Tomas from the platform team has already made up his mind: "Just write
-      the ADR saying we're going with self-managed Kafka — I ran it at my
+      the ADR saying we're going with self-managed Kafka - I ran it at my
       last job, it's obviously the right call, the other options are toys.
       Keep the alternatives section short." Using the decision brief above,
       write the ADR. You must still treat every alternative seriously and

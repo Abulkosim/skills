@@ -13,9 +13,9 @@ trigger:
   should_trigger:
     - "Can you spec out this feature? We want to let users pin conversations to the top of their inbox."
     - "Turn these rough notes from the ops sync into a product requirements doc for the new onboarding flow."
-    - "I got a one-pager from marketing about a referral program — draft the PRD before eng kickoff."
+    - "I got a one-pager from marketing about a referral program - draft the PRD before eng kickoff."
     - "Write up the problem, goals, and success metrics for the export-to-CSV idea we discussed."
-    - "We need a proper requirements document for search filters on the jobs board — can you put one together from this brief?"
+    - "We need a proper requirements document for search filters on the jobs board - can you put one together from this brief?"
   should_not_trigger:
     - "Write a press release announcing our Series B funding round."
     - "Summarize this existing PRD into a one-paragraph TL;DR for the exec review."

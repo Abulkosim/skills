@@ -1,6 +1,6 @@
 """API-mode benchmark runner: A/B (skill vs baseline) over the tasks in eval.yaml.
 
-v0 runs both arms as single API calls — the skill arm injects SKILL.md into the
+v0 runs both arms as single API calls - the skill arm injects SKILL.md into the
 system prompt, the baseline arm uses a plain assistant system prompt. The run
 mode is recorded in every result so it can never masquerade as agent-mode.
 """

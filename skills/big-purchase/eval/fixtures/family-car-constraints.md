@@ -4,7 +4,7 @@ Buyer profile, as stated by the user:
 
 - Household: two adults, two kids (ages 3 and 6, both still in car seats).
 - Budget: $32,000 all-in, firm. Cannot go over.
-- Climate: Fairbanks-like winters — heavy snow roughly five months a year,
+- Climate: Fairbanks-like winters - heavy snow roughly five months a year,
   frequent temperatures below -20°C.
 - Towing: a 2,800 lb pop-up camper, four to six weekends per summer.
 - Daily use: 18-mile round-trip school run plus one weekly grocery trip.

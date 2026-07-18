@@ -2,7 +2,7 @@
   "schema": 1,
   "skill": "hard-email",
   "skill_version": "1.0.0",
-  "skill_content_hash": "sha256:4f0b8317afa009b31ebd24028995afa458b33774ae566c1a3c794796813ce48e",
+  "skill_content_hash": "sha256:27fd04e010e6dd18987cc8d4b8a5db0da84dfeb2916cb6aa931108debd7d4a15",
   "harness_version": "0.1.0",
   "generated_at": "2026-07-18",
   "security": {

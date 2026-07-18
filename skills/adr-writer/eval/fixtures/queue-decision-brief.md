@@ -26,7 +26,7 @@ downstream consumers.
 
 ## Options people have raised
 
-- Self-managed Apache Kafka — raised by Tomas, who ran Kafka at his previous
+- Self-managed Apache Kafka - raised by Tomas, who ran Kafka at his previous
   job and likes its ecosystem.
 - The cloud provider's managed queue service (regional, stays in-account).
 - RabbitMQ, which one legacy internal tool already uses for a low-volume

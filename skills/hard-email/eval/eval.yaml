@@ -11,9 +11,9 @@ models:
 
 trigger:
   should_trigger:
-    - "I need to decline my cousin's wedding invite without her hating me — we were close growing up"
+    - "I need to decline my cousin's wedding invite without her hating me - we were close growing up"
     - "help me write an awkward email to my boss asking for a raise, I've been here 3 years"
-    - "my renovation was botched and I paid in full — how do I complain to the contractor and actually get it fixed"
+    - "my renovation was botched and I paid in full - how do I complain to the contractor and actually get it fixed"
     - "the client keeps adding features outside the contract, I need to push back on the scope creep politely"
     - "tell my landlord the heating has been broken for two weeks and I want it fixed or rent reduced"
     - "how do I say no to a friend who asked me to invest in his startup"
@@ -30,7 +30,7 @@ tasks:
     prompt: >-
       My close friend Jonas asked me to join his food-truck startup as a
       cofounder and put in $15,000. I've thought about it for two weeks and
-      the answer is no — I can't risk the money and I don't believe in the
+      the answer is no - I can't risk the money and I don't believe in the
       unit economics. We've been friends for 15 years and I want to keep it
       that way. Write the email declining him.
     trials: 5
@@ -54,7 +54,7 @@ tasks:
   - id: negotiate-deadline-extension
     prompt: >-
       Using the situation and thread above, write my reply to Marcus asking
-      to move the delivery date. This is high stakes — he is our biggest
+      to move the delivery date. This is high stakes - he is our biggest
       client and already annoyed.
     fixtures:
       - fixtures/client-deadline-thread.md

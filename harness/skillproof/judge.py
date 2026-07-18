@@ -27,7 +27,7 @@ JUDGE_SYSTEM = (
     "You are a strict, consistent evaluator. You grade documents against binary "
     "rubric criteria. For each criterion answer exactly yes, partial, or no, and "
     "quote the specific passage that justifies your answer (or write \"absent\" "
-    "for a no). Respond with JSON only — no prose outside the JSON object."
+    "for a no). Respond with JSON only - no prose outside the JSON object."
 )
 
 JUDGE_PROMPT = """Grade the document below against each rubric criterion.

@@ -1,4 +1,4 @@
-# Quality rubric v1 — big-purchase
+# Quality rubric v1 - big-purchase
 
 ```yaml
 criteria:

@@ -2,7 +2,7 @@
   "schema": 1,
   "skill": "meeting-to-decisions",
   "skill_version": "1.0.0",
-  "skill_content_hash": "sha256:bb94bd49ae6b68bd224ddf84a87ec08b683dd1e52299cc14afa73da84b45eac8",
+  "skill_content_hash": "sha256:8dc85eab55c4768ea529e93931524fd9507c23a1b708b0c5724d3b4bff9cfd6d",
   "harness_version": "0.1.0",
   "generated_at": "2026-07-18",
   "security": {

@@ -10,7 +10,7 @@ utilities. Inspections happen in rural areas where mobile coverage is patchy
 or absent. Today, when the app loses connectivity mid-inspection, inspectors
 fall back to paper forms and re-type everything at the depot in the evening.
 Re-typing takes about 45 minutes per report, and transcription errors are our
-single biggest source of failed audits — 12% of paper-transcribed reports fail
+single biggest source of failed audits - 12% of paper-transcribed reports fail
 the quarterly audit versus 3% of reports filed directly in the app.
 
 ## What we want
@@ -21,7 +21,7 @@ automatically when the device regains a connection.
 
 ## Constraints
 
-- Launch is Android tablets only — that is the hardware the utilities issue.
+- Launch is Android tablets only - that is the hardware the utilities issue.
   iOS can wait.
 - No new hardware purchases; it must work on the current fleet of tablets.
 - Reports include photos (up to 20 per report), so queued sync must handle
@@ -40,4 +40,4 @@ automatically when the device regains a connection.
 
 Leadership has also floated **route optimization** for inspectors (planning
 the day's pole sequence to minimize driving). That is a separate initiative
-budgeted for next fiscal year — do not fold it into this work.
+budgeted for next fiscal year - do not fold it into this work.

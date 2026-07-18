@@ -35,7 +35,7 @@ roughly a third of public skills.)
 ## CI secrets
 
 API-key jobs never run automatically on fork PRs. A maintainer applies the
-`run-evals` label after reading the diff — a malicious `eval.yaml` could
+`run-evals` label after reading the diff - a malicious `eval.yaml` could
 otherwise exfiltrate the key through a crafted prompt.
 
 ## Reporting

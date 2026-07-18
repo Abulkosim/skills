@@ -12,7 +12,7 @@ size is about 4 million listings, growing ~30k/week.
 tsvector column got me decent results in a spike. no new infra, which
 matters because we are 7 engineers and nobody wants another pet.
 
-[2026-07-08 10:11] Yuki (backend): the spike numbers though — Bram your own
+[2026-07-08 10:11] Yuki (backend): the spike numbers though - Bram your own
 doc said p95 was 340ms on the faceted queries. that blows the 200ms budget.
 
 [2026-07-08 10:13] Bram: true for facets, yeah. plain text search was fine.
@@ -24,7 +24,7 @@ breakfast, typo tolerance out of the box.
 infra person, remember. that was the whole pain with the metrics stack.
 
 [2026-07-08 10:22] Sofia (backend): third option: Meilisearch. single
-binary, typo tolerance built in, facets built in. I ran it on the 4M dump —
+binary, typo tolerance built in, facets built in. I ran it on the 4M dump -
 p95 was 45ms on faceted queries. limitation: its replication story is young,
 we would run a single node with snapshot restore, so a node loss means
 minutes of read-only degradation while we restore.

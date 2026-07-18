@@ -1,7 +1,7 @@
 # adr-writer
 
-Turns a technical decision context — a brief, a constraint list, or a messy
-discussion thread — into a rigorous, Nygard-style Architecture Decision
+Turns a technical decision context - a brief, a constraint list, or a messy
+discussion thread - into a rigorous, Nygard-style Architecture Decision
 Record. The output captures the forces driving the decision, states the
 decision with a rationale traceable to those forces, steelmans at least two
 genuinely considered alternatives, admits negative consequences alongside the
@@ -26,7 +26,7 @@ You get back an ADR shaped like:
 # ADR-XXX: Use Postgres logical replication for orders-to-warehouse sync
 
 ## Status
-Proposed — 2026-07-18
+Proposed - 2026-07-18
 
 ## Context
 - Sync lag must stay under 60 seconds (hard constraint).

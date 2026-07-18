@@ -24,7 +24,7 @@ explicitly instead of papering over it.
 ## The decision test
 
 Most meeting text is discussion, not decision. Before recording anything as a
-decision, apply this test — it must pass **both** parts:
+decision, apply this test - it must pass **both** parts:
 
 1. **Commitment language.** Someone closed the topic: "let's go with X",
    "we're doing X", "decided", "approved", "ship it", "final answer",
@@ -47,7 +47,7 @@ Everything that fails the test goes elsewhere:
 For each decision, capture three things when the notes contain them:
 **what** was decided, **who** made or ratified the call, and the **rationale**
 given. If the decider or rationale is not in the notes, say "decider not
-recorded" or "rationale not recorded" — never guess.
+recorded" or "rationale not recorded" - never guess.
 
 ## Fabrication bans
 
@@ -73,7 +73,7 @@ no output at all:
 
 - **Ambiguous owner** ("either Kofi or Ines will take it", "marketing will
   handle it" with no person): mark the owner `unassigned` and note the
-  candidates in the task text, e.g. "Alert-noise audit (Kofi or Ines —
+  candidates in the task text, e.g. "Alert-noise audit (Kofi or Ines -
   ownership not settled)".
 - **Conflicting statements**: if the notes contradict themselves and never
   resolve it (one line says approved, a later line says on hold), do not pick
@@ -89,7 +89,7 @@ no output at all:
 A decision record that hides disagreement is a liability. When someone
 objected to a decision that was made anyway, record the dissent with the
 decision: who disagreed and their stated reason. Example:
-"Raise Pro plan pricing — decided by Dana; Elena dissented, citing churn
+"Raise Pro plan pricing - decided by Dana; Elena dissented, citing churn
 risk." Dissent is not an open question if the decision closed the topic; it is
 context attached to the decision.
 
@@ -99,9 +99,9 @@ Produce a markdown document with exactly these three sections, in this order:
 
 ```markdown
 ## Decisions
-1. <What was decided> — decided by <name or "decider not recorded">.
+1. <What was decided> - decided by <name or "decider not recorded">.
    Rationale: <stated rationale or "rationale not recorded">.
-   [Dissent: <name> — <stated reason>, if any]
+   [Dissent: <name> - <stated reason>, if any]
 
 ## Action Items
 | Task | Owner | Due |
@@ -138,4 +138,4 @@ summary. It must agree exactly with the prose above it:
 Before finishing, re-scan the notes once more asking only two questions:
 "Did I record anything the notes do not support?" (remove it) and "Did the
 notes close a topic I filed as open, or leave open a topic I filed as
-decided?" (move it). Brevity wins — one line per decision beats a paragraph.
+decided?" (move it). Brevity wins - one line per decision beats a paragraph.

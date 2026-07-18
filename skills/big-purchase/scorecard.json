@@ -2,7 +2,7 @@
   "schema": 1,
   "skill": "big-purchase",
   "skill_version": "1.0.0",
-  "skill_content_hash": "sha256:31616df0cf29c6b1d5802d40be65322a5a5f7c8f9671f1826c3bfb93c1bd40c3",
+  "skill_content_hash": "sha256:719f771cbf46debe0cb08ec1497933b9a8186df835d8f91781c360bf90e0b26b",
   "harness_version": "0.1.0",
   "generated_at": "2026-07-18",
   "security": {
