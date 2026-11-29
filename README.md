@@ -1,8 +1,8 @@
 # Skills
 
-A small collection of AI skills that automate the repeated, time-eating parts of work and life. Each skill is a single folder with a `SKILL.md` following the [Agent Skills standard](https://agentskills.io), so it works in Claude Code, Codex CLI, Gemini CLI, Cursor and most other AI tools.
+AI skills for day-to-day engineering work: committing, shipping merge requests, Jira upkeep, explaining, designing and verifying code. Each skill is one folder with a `SKILL.md` following the [Agent Skills standard](https://agentskills.io), so it works in Claude Code, Codex CLI and most other AI tools.
 
-No frameworks, no ceremony. Copy a folder, get time back.
+Nothing is tied to one company or repo. Skills that touch a tracker or a git host find the site, user and project live, or ask once.
 
 ## Install
 
@@ -14,7 +14,7 @@ cp -r skills/<name> ~/.claude/skills/
 cp -r skills/<name> ~/.agents/skills/
 ```
 
-Or copy all of them at once:
+Or all of them at once:
 
 ```bash
 cp -r skills/* ~/.claude/skills/
@@ -22,41 +22,63 @@ cp -r skills/* ~/.claude/skills/
 
 ## Catalog
 
-### Dev workflow
+### Git, merge requests and Jira
 
-| Skill | Saves you from |
+| Skill | What it does |
 |---|---|
-| [mr-description](skills/mr-description/) | Writing merge request descriptions by hand from your diff |
-| [standup-update](skills/standup-update/) | Reconstructing "what did I do" from memory for standups and weekly reports |
-| [jira-ticket](skills/jira-ticket/) | Turning a vague bug report or idea into a well-formed ticket with acceptance criteria |
-| [release-notes](skills/release-notes/) | Compiling changelogs and release notes from a pile of commits |
+| [commit](skills/commit/) | Groups the diff into logical Conventional Commits with a "why" body, `Refs:` trailer, no AI attribution, then pushes after one yes |
+| [ship-mr](skills/ship-mr/) | One pipeline from idea to ready-to-merge: ticket, branch, code, commits, MR, app run with screenshots, artifact. Per-repo notes in `repos/` |
+| [jira-task](skills/jira-task/) | Drafts and creates or updates Jira tickets in the team's title and description style, always confirming first |
+| [jira-sync](skills/jira-sync/) | Comments on and moves the Jira card of every MR you merged since a date, plus released work found by tag |
+| [today](skills/today/) | What you (or a teammate) did in one day, from GitLab and Jira |
+| [reply](skills/reply/) | Drafts client replies, chat messages, teammate notes, Jira and MR notes in one plain voice |
 
-### Communication
+### Design and architecture
 
-| Skill | Saves you from |
+| Skill | What it does |
 |---|---|
-| [email-reply](skills/email-reply/) | Staring at a hard email for 40 minutes before answering it |
-| [thread-summary](skills/thread-summary/) | Reading a 60-message thread just to find out what you need to do |
-| [meeting-notes](skills/meeting-notes/) | Turning messy meeting notes into decisions and action items |
-| [business-translate](skills/business-translate/) | Rewriting messages in the right tone across Uzbek, Russian and English |
+| [codebase-design](skills/codebase-design/) | Shared vocabulary for deep modules, seams and interfaces |
+| [improve-codebase-architecture](skills/improve-codebase-architecture/) | Finds deepening opportunities, shows them as an HTML report, grills through the one you pick |
+| [domain-modeling](skills/domain-modeling/) | Builds the project's glossary and ADRs (used by `grill-with-docs` and `improve-codebase-architecture`) |
+| [grilling](skills/grilling/) | Relentless interview to stress-test a plan or idea |
+| [grill-with-docs](skills/grill-with-docs/) | Grilling that also writes the glossary and ADRs as it goes |
+| [prototype](skills/prototype/) | Throwaway prototype to answer a logic or UI design question |
+| [typescript-best-practices](skills/typescript-best-practices/) | TypeScript rules for any `.ts` / `.tsx` edit |
+| [why](skills/why/) | Digs through code history, docs, chat and tickets to explain why something is the way it is |
 
-### Documents & admin
+### Verification
 
-| Skill | Saves you from |
+| Skill | What it does |
 |---|---|
-| [official-letter](skills/official-letter/) | Composing formal letters, applications and complaints to organizations |
-| [cv-tailor](skills/cv-tailor/) | Rewriting your CV and cover letter for every single vacancy |
-| [work-report](skills/work-report/) | Assembling weekly/monthly reports from scattered facts and numbers |
-| [spreadsheet-help](skills/spreadsheet-help/) | Fighting Excel/Sheets formulas and messy data cleanup |
+| [create-verification-skill](skills/create-verification-skill/) | Generates a project-local `verify-<app>` skill that drives the real app and captures evidence |
+| [maintain-verification-skill](skills/maintain-verification-skill/) | Keeps that skill and its feature map honest as the app changes |
 
-### Personal productivity
+### Explaining and thinking
 
-| Skill | Saves you from |
+| Skill | What it does |
 |---|---|
-| [weekly-plan](skills/weekly-plan/) | Turning a chaotic brain dump into a realistic week plan |
-| [decision-compare](skills/decision-compare/) | Spending days researching any big decision without structure |
-| [learning-plan](skills/learning-plan/) | Collecting courses you never finish instead of a real learning path |
-| [trip-plan](skills/trip-plan/) | Hours of tab-juggling to plan a trip |
+| [show-me](skills/show-me/) | Explains the current topic visually: call trees, Mermaid, shape diffs, an HTML page |
+| [explain-bottoms-up](skills/explain-bottoms-up/) | Explains something hard from the ground up, in plain words |
+| [bro](skills/bro/) | Restates the last message without jargon |
+| [caveman](skills/caveman/) | Terse mode: answer first, no fluff, every fact kept |
+| [teach](skills/teach/) | Teaches a new skill or concept with a mission, glossary and learning record |
+| [aim-higher](skills/aim-higher/) | Playbook for ambitious work: products, studies, builds, hackathon entries |
+
+### Workflow
+
+| Skill | What it does |
+|---|---|
+| [handoff](skills/handoff/) | Compacts the conversation into a handoff doc for the next agent |
+| [loop-me](skills/loop-me/) | Grills you into specs for the recurring workflows worth delegating |
+
+## Requirements
+
+- Jira skills: the Atlassian MCP.
+- GitLab skills (`jira-sync`, `today`): `glab` or a `GITLAB_TOKEN`, plus `jq`. `today` needs bash 4+ and GNU `date` (`brew install bash coreutils` on macOS).
+
+## Credits
+
+`caveman` is vendored from [JuliusBrussee/caveman](https://github.com/JuliusBrussee/caveman) (Apache 2.0, see its folder). `create-verification-skill` and `maintain-verification-skill` are adapted from the Cursor `pstack` plugin (MIT, see their folders).
 
 ## License
 
