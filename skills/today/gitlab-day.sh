@@ -14,7 +14,7 @@ command -v gdate >/dev/null && date() { gdate "$@"; }
 who="${1:-}"
 day="$(date -d "${2:-today}" +%F)"
 from="$(date -d "$day 00:00" +%s)"
-to="$(date -d "$day 00:00 + 1 day" +%s)"
+to="$(date -d "$day + 1 day" +%s)"
 since="$(date -u -d "@$from" +%FT%TZ)"
 
 api() { glab api "$1"; }
@@ -44,8 +44,8 @@ count() { # $1 = project id
   done < <(jq -r '.[] | "\(.id)\t\(.committed_date)\t\(.parent_ids | length)"')
   (( ${#shas[@]} )) || { printf '0\t0\t0\n'; return; }
   printf '%s\n' "${shas[@]}" \
-    | xargs -P 8 -I{} glab api "projects/$1/repository/commits/{}" \
-    | jq -rs '"\(length)\t\(map(.stats.additions) | add)\t\(map(.stats.deletions) | add)"'
+    | xargs -P 8 -I{} bash -o pipefail -c "glab api \"\$1\" | jq -ce .stats" _ "projects/$1/repository/commits/{}" \
+    | jq -rs '"\(length)\t\(map(.additions) | add)\t\(map(.deletions) | add)"'
 }
 
 tn=0 ta=0 td=0
@@ -55,7 +55,8 @@ declare -A seen=()
 mrs="$(list "merge_requests?scope=all&state=all&author_id=$uid&updated_after=$since&per_page=100")"
 while IFS=$'\t' read -r pid iid ref state branch created merged closed title url; do
   seen["$pid:$branch"]=1
-  read -r n a d < <(list "projects/$pid/merge_requests/$iid/commits?per_page=100" | count "$pid")
+  totals="$(list "projects/$pid/merge_requests/$iid/commits?per_page=100" | count "$pid")" || exit 1
+  read -r n a d <<<"$totals"
   event=updated
   [[ "$created" != null ]] && in_day "$created" && event=opened
   [[ "$merged" != null ]] && in_day "$merged" && event=merged
@@ -66,19 +67,22 @@ while IFS=$'\t' read -r pid iid ref state branch created merged closed title url
 done < <(jq -r '.[] | [.project_id, .iid, .references.full, .state, .source_branch, .created_at, .merged_at, .closed_at, .title, .web_url] | map(tostring) | @tsv' <<<"$mrs")
 
 # Branches pushed that day with no merge request yet: their own commits against the default branch.
-events="$(list "users/$uid/events?action=pushed&after=$(date -d "$day - 1 day" +%F)&before=$(date -d "$day + 1 day" +%F)&per_page=100")"
-while IFS=$'\t' read -r pid branch; do
+events="$(list "users/$uid/events?action=pushed&after=$(date -d "$day - 3 days" +%F)&before=$(date -d "$day + 3 days" +%F)&per_page=100")"
+while IFS=$'\t' read -r pid branch pushed; do
   [[ -n "${seen["$pid:$branch"]:-}" ]] && continue
+  in_day "$pushed" || continue
   seen["$pid:$branch"]=1
   project="$(api "projects/$pid")"
   base="$(jq -r .default_branch <<<"$project")"
   [[ "$branch" == "$base" || "$branch" =~ ^(develop|master|main)$ ]] && continue
-  [[ "$(api "projects/$pid/merge_requests?source_branch=$(jq -rn --arg s "$branch" '$s|@uri')" | jq length)" == 0 ]] || continue
+  branch_mrs="$(api "projects/$pid/merge_requests?source_branch=$(jq -rn --arg s "$branch" '$s|@uri')" | jq length)"
+  [[ "$branch_mrs" == 0 ]] || continue
   cmp="$(api "projects/$pid/repository/compare?from=$base&to=$(jq -rn --arg s "$branch" '$s|@uri')" 2>/dev/null)" || continue
-  read -r n a d < <(jq '.commits' <<<"$cmp" | count "$pid")
+  totals="$(jq '.commits' <<<"$cmp" | count "$pid")" || exit 1
+  read -r n a d <<<"$totals"
   (( n > 0 )) || continue
   tn=$((tn + n)); ta=$((ta + a)); td=$((td + d))
   printf 'branch\t%s\t%s\t%d commits\t+%d -%d\n' "$(jq -r .path_with_namespace <<<"$project")" "$branch" "$n" "$a" "$d"
-done < <(jq -r '.[] | select(.push_data.ref_type == "branch") | [.project_id, .push_data.ref] | @tsv' <<<"$events" | sort -u)
+done < <(jq -r '.[] | select(.push_data.ref_type == "branch" and .push_data.ref != null) | [.project_id, .push_data.ref, .created_at] | @tsv' <<<"$events" | sort -u)
 
 printf 'total\t%d commits\t+%d -%d\n' "$tn" "$ta" "$td"

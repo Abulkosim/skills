@@ -24,7 +24,7 @@ list my merged MRs → key per MR → decide each row → ONE table → wait for
 
 - **GitLab host:** from `git remote get-url origin`, or `$GITLAB_HOST`, or ask.
   Default `https://gitlab.com`.
-- **GitLab token:** `$GITLAB_TOKEN`, else `glab auth status -t` / `glab api` when
+- **GitLab token:** `$GITLAB_TOKEN`, else `glab api` when
   `glab` is installed, else the GitLab MCP for single reads. Never print a token.
 - **Jira:** the Atlassian MCP. Site from `getAccessibleAtlassianResources`; the
   current user from `atlassianUserInfo`.
@@ -61,7 +61,7 @@ curl -sS -G -H "PRIVATE-TOKEN: $T" "$H/api/v4/merge_requests" \
   --data-urlencode "updated_after=$since" --data-urlencode per_page=100
 ```
 
-With `glab`: `glab api "merge_requests?scope=created_by_me&state=merged&updated_after=$since&per_page=100"`.
+With `glab`: `glab api --method GET merge_requests -f scope=created_by_me -f state=merged -f "updated_after=$since" -f per_page=100`.
 
 `scope=created_by_me` = only MRs I authored, every project. `updated_after` is wide;
 keep only rows with `merged_at >= since`. Fields used: `references.full`, `web_url`,

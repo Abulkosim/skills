@@ -6,18 +6,28 @@ Nothing is tied to one company or repo. Skills that touch a tracker or a git hos
 
 ## Install
 
+Run these commands from the repo root. Replace `commit` with the skill you want.
+
 ```bash
 # Claude Code
-cp -r skills/<name> ~/.claude/skills/
+mkdir -p ~/.claude/skills
+cp -r skills/commit ~/.claude/skills/
 
 # Codex CLI
-cp -r skills/<name> ~/.agents/skills/
+mkdir -p ~/.agents/skills
+cp -r skills/commit ~/.agents/skills/
 ```
 
 Or all of them at once:
 
 ```bash
+# Claude Code
+mkdir -p ~/.claude/skills
 cp -r skills/* ~/.claude/skills/
+
+# Codex CLI
+mkdir -p ~/.agents/skills
+cp -r skills/* ~/.agents/skills/
 ```
 
 ## Catalog
@@ -74,7 +84,9 @@ cp -r skills/* ~/.claude/skills/
 ## Requirements
 
 - Jira skills: the Atlassian MCP.
-- GitLab skills (`jira-sync`, `today`): `glab` or a `GITLAB_TOKEN`, plus `jq`. `today` needs bash 4+ and GNU `date` (`brew install bash coreutils` on macOS).
+- `jira-sync`: `glab` or `curl` with a `GITLAB_TOKEN`. The date example uses Python 3.
+- `today`: `glab` logged in to GitLab, `jq`, bash 4+ and GNU `date` (`brew install bash coreutils` on macOS). Install `caveman` for the answer format.
+- `typescript-best-practices` refers to `type-system-discipline` and `boundary-discipline`. The HTML option in `show-me` needs the Artifact tool, `artifact-design` and, for diagrams, `artifact-diagramming`. These are not included here.
 
 ## Credits
 
